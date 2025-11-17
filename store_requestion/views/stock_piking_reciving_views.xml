@@ -1,0 +1,42 @@
+<odoo>
+    <data>
+        <record id="view_custom_receipt_form" model="ir.ui.view">
+            <field name="name">stock.picking.custom.receipt.form</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page name="additional_info" string="Receipt Information "
+                          invisible="picking_type_code !='incoming'">
+                        <group>
+                            <group string="Reciving Reference ">
+                                <field name="supplier_ref"/>
+                                <field name="delivery_note_no"/>
+                                <field name="purchase_order_no"/>
+                                <field name="invoice_number"/>
+                                <field name="grn_number"/>
+                            </group>
+                            <group string=" Quality">
+                                <field name="inspected_by"/>
+                                <field name="inspected_date"/>
+                                <field name="quality_check"/>
+                                <field name="quality_check_by"/>
+                                <field name="quality_check_date"/>
+                            </group>
+
+                            <group>
+
+                                <field name="receiving_condition"/>
+                            </group>
+                            <group>
+                                <field name="inspection_remarks"/>
+                            </group>
+
+
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

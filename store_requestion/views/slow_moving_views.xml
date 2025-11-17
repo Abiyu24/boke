@@ -1,0 +1,43 @@
+<odoo>
+    <data>
+        <record id="view_inventory_slow_moving_list" model="ir.ui.view">
+            <field name="name">inventory.slow.moving.list</field>
+            <field name="model">inventory.slow.moving.report</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="product_id"/>
+                    <field name="default_code"/>
+                    <field name="last_movement_date"/>
+                    <field name="days_since_last_movement"/>
+                </list>
+            </field>
+        </record>
+        <record id="view_inventory_slow_moving_graph" model="ir.ui.view">
+            <field name="name">inventory.slow.moving.graph</field>
+            <field name="model">inventory.slow.moving.report</field>
+            <field name="arch" type="xml">
+                <graph string="Slow Moving Products Report" type="bar">
+                    <!-- The x-axis will display the products -->
+                    <field name="product_id" type="row"/>
+                    <!-- You can also add the days since the last movement as a second measure if needed -->
+                    <field name="days_since_last_movement" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        <record id="action_inventory_slow_moving_report" model="ir.actions.act_window">
+            <field name="name">Slow-Moving Products</field>
+            <field name="res_model">inventory.slow.moving.report</field>
+            <field name="view_mode">list,form,graph</field>
+            <field name="help">This report shows slow-moving products based on their movement history.</field>
+        </record>
+
+    </data>
+     <!--menuitem id="menu_store_request_requests1" name="Store issues" parent="stock.menu_stock_root"
+                  sequence="5"/-->
+     <menuitem id="menu_inventory_slow_moving"
+              action="action_inventory_slow_moving_report"
+              name="Slow-Moving Products"
+              parent="stock.menu_stock_report"
+              sequence="100"/>
+
+</odoo>

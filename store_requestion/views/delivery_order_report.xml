@@ -1,0 +1,191 @@
+<odoo>
+    <!--template id="report_delivery_order">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <div class="header" style="text-align: center; margin-bottom: 20px;">
+                    <h1>DELIVERY ORDER</h1>
+                </div>
+
+                <div class="customer-info" style="margin-bottom: 20px;">
+                    <h2>Credit Sales Invoice No <span t-field="doc.credit_sales_invoice_no"/></h2>
+                    <p>Customer's Ref <span t-field="doc.customer_ref"/></p>
+                    <p>Chamber <span t-field="doc.chamber"/></p>
+                </div>
+
+                <table class="table table-bordered" style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr>
+                            <th style="border: 1px solid black; padding: 5px;">S/N</th>
+                            <th style="border: 1px solid black; padding: 5px;">Code No.</th>
+                            <th style="border: 1px solid black; padding: 5px;">Batch No.</th>
+                            <th style="border: 1px solid black; padding: 5px;">Description</th>
+                            <th style="border: 1px solid black; padding: 5px;">Unit of measure</th>
+                            <th style="border: 1px solid black; padding: 5px;">Qty.</th>
+                            <th style="border: 1px solid black; padding: 5px;">Unit Price</th>
+                            <th style="border: 1px solid black; padding: 5px;">Total Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="doc.line_ids" t-as="line">
+                            <td style="border: 1px solid black; padding: 5px;"><span t-field="line.sequence"/></td>
+                            <td style="border: 1px solid black; padding: 5px;"><span t-field="line.product_code"/></td>
+                            <td style="border: 1px solid black; padding: 5px;"><span t-field="line.lot_id"/></td>
+                            <td style="border: 1px solid black; padding: 5px;"><span t-field="line.description"/></td>
+                            <td style="border: 1px solid black; padding: 5px;"><span t-field="line.product_uom"/></td>
+                            <td style="border: 1px solid black; padding: 5px;"><span t-field="line.quantity"/></td>
+                            <td style="border: 1px solid black; padding: 5px;"><span t-field="line.price_unit"/></td>
+                            <td style="border: 1px solid black; padding: 5px;"><span t-field="line.total_price"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="amount-section" style="margin-top: 30px;">
+                    <h3>Amount in words ETB <span t-field="doc.number_to_words"/></h3>
+                </div>
+
+                <div class="signatures" style="margin-top: 50px;">
+                    <div style="float: left; width: 30%;">
+                        <p>Name <span t-field="doc.prepared_by"/></p>
+                        <p>Identification No <span t-field="doc.identification_no"/></p>
+                    </div>
+                    <div style="float: right; width: 30%; text-align: right;">
+                        <p>Checked by <span t-field="doc.checked_manager_id "/></p>
+                        <p>Approved by <span t-field="doc.approved_manager_id"/></p>
+                    </div>
+                    <div style="clear: both;"></div>
+                </div>
+
+                <div class="footer" style="margin-top: 20px; text-align: right;">
+                    <p><span t-field="doc.reference"/></p>
+                </div>
+            </t>
+        </t>
+    </template-->
+    <template id="report_delivery_order">
+        <t t-call="web.external_layout">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <div class="header"
+                         style="text-align: center; margin-bottom: 20px; font-family: Arial, sans-serif;">
+                        <h1 style="font-size: 24px; font-weight: bold;">DELIVERY ORDER</h1>
+                    </div>
+
+                    <div class="customer-info" style="margin-bottom: 30px; font-family: Arial, sans-serif;">
+                        <h2 style="font-size: 16px; margin-bottom: 5px;">Credit Sales Invoice No:
+                            <span t-field="doc.credit_sales_invoice_no"/>
+                        </h2>
+                        <p style="margin: 3px 0;">Customer's Ref:
+                            <span t-field="doc.customer_ref"/>
+                        </p>
+                        <p style="margin: 3px 0;">Chamber:
+                            <span t-field="doc.chamber"/>
+                        </p>
+                    </div>
+
+                    <table class="table table-bordered"
+                           style="width: 100%; border-collapse: collapse; font-family: Arial, sans-serif; margin-bottom: 30px;">
+                        <thead>
+                            <tr>
+                                <th style="border: 1px solid black; padding: 5px; text-align: center; font-weight: bold;">
+                                    S/N
+                                </th>
+                                <th style="border: 1px solid black; padding: 5px; text-align: center; font-weight: bold;">
+                                    Code No.
+                                </th>
+                                <th style="border: 1px solid black; padding: 5px; text-align: center; font-weight: bold;">
+                                    Batch No.
+                                </th>
+                                <th style="border: 1px solid black; padding: 5px; text-align: center; font-weight: bold;">
+                                    Description
+                                </th>
+                                <th style="border: 1px solid black; padding: 5px; text-align: center; font-weight: bold;">
+                                    Unit of measure
+                                </th>
+                                <th style="border: 1px solid black; padding: 5px; text-align: center; font-weight: bold;">
+                                    Qty.
+                                </th>
+                                <th style="border: 1px solid black; padding: 5px; text-align: center; font-weight: bold;">
+                                    Unit Price
+                                </th>
+                                <th style="border: 1px solid black; padding: 5px; text-align: center; font-weight: bold;">
+                                    Total Price
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!--tr t-foreach="doc.line_ids" t-as="line" style="page-break-inside: avoid;"-->
+                            <tr t-foreach="doc.move_ids_without_package" t-as="line" style="page-break-inside: avoid;">
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;">
+                                    <span t-field="line.sequence"/>
+                                </td>
+                                <td style="border: 1px solid black; padding: 5px;">
+                                    <span t-field="line.product_code"/>
+                                </td>
+                                <td style="border: 1px solid black; padding: 5px;">
+                                    <span t-field="line.lot_id"/>
+                                </td>
+                                <td style="border: 1px solid black; padding: 5px;">
+                                    <span t-field="line.expiration_date"/>
+                                </td>
+                                <td style="border: 1px solid black; padding: 5px;">
+                                    <span t-field="line.description"/>
+                                </td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;">
+                                    <span t-field="line.product_uom"/>
+                                </td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: center;">
+                                    <span t-field="line.quantity"/>
+                                </td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: right;">
+                                    <span t-field="line.price_unit"/>
+                                </td>
+                                <td style="border: 1px solid black; padding: 5px; text-align: right;">
+                                    <span t-field="line.total_price"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!--div class="amount-section" style="margin-top: 20px; margin-bottom: 30px; font-family: Arial, sans-serif;">
+                        <h3 style="font-size: 14px; margin: 5px 0;">Amount in words ETB <span t-field="doc."/></h3>
+                    </div-->
+
+                    <div class="signatures" style="margin-top: 50px; font-family: Arial, sans-serif;">
+                        <div style="float: left; width: 40%;">
+                            <p style="margin: 10px 0;">Name:
+                                <span t-field="doc.prepared_by"/>
+                            </p>
+                            <p style="margin: 10px 0;">Identification No:
+                                <span t-field="doc.identification_no"/>
+                            </p>
+                        </div>
+                        <div style="float: right; width: 40%; text-align: right;">
+                            <p style="margin: 10px 0; font-weight: bold;">For Gend At</p>
+                            <p style="margin: 10px 0;">Checked by:___________
+                                <span t-field="doc.checked_manager_id"/>
+                            </p>
+                            <p style="margin: 10px 0;">Approved by:__________
+                                <span t-field="doc.approved_manager_id"/>
+                            </p>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </div>
+
+                    <!--div class="footer" style="margin-top: 30px; text-align: right; font-family: Arial, sans-serif;">
+                        <p style="margin: 5px 0;"><span t-field="doc.reference"/></p>
+                    </div-->
+                </t>
+            </t>
+        </t>
+    </template>
+    <record id="action_report_delivery_order" model="ir.actions.report">
+        <field name="name">Custom Delivery</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">store_requestion.report_delivery_order</field>
+        <field name="report_file">store_requestion.report_delivery_order</field>
+        <field name="binding_model_id" ref="model_stock_picking"/>
+        <field name="binding_type">report</field>
+        <!--field name="paperformat_id" ref="report.paperformat_euro"/-->
+    </record>
+</odoo>

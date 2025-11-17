@@ -1,0 +1,48 @@
+<odoo>
+
+    <data>
+        <!-- Extend the stock.picking form view -->
+        <record id="view_picking_form_inherit_delivery_note" model="ir.ui.view">
+            <field name="name">stock.picking.form.inherit.delivery.note</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <!-- Add delivery note section -->
+                <xpath expr="//notebook" position="inside">
+                    <page name="additional_info" string="Delivery Information "
+                    invisible="picking_type_code != 'outgoing'">
+                        <group string="Transport Information">
+                            <group>
+                                <field name="driver_name"/>
+                                <field name="truck_plate_no"/>
+                            </group>
+                            <group>
+                                <field name="signature"/>
+                                <field name="remark"/>
+                            </group>
+                        </group>
+                        <group string="Approval Process">
+                            <group string="Arranged By">
+                                <field name="arranged_manager_id"/>
+                                <field name="arranged_date"/>
+                            </group>
+                            <group string="Checked By">
+                                <field name="checked_manager_id"/>
+                                <field name="checked_date"/>
+                            </group>
+                            <group string="Approved By">
+                                <field name="approved_manager_id"/>
+                                <field name="approved_date"/>
+                            </group>
+                            <group string="Received By">
+                                <field name="receive_manager_id"/>
+                                <field name="receiver_date"/>
+                                <field name="receiver_signature"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

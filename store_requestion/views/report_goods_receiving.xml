@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_goods_receiving_document">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <h2>Goods Receiving</h2>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                                <div class="left-group">
+                                    <div>
+                                        <strong>Supplier:</strong>
+                                        <span t-esc="doc.partner_id.name or ''"/>
+                                    </div>
+                                    <div>
+                                        <strong>GRF No:</strong>
+                                        <span t-esc="doc.name or ''"/>
+                                    </div>
+                                </div>
+                                <div class="right-group">
+                                    <div>
+                                        <strong>Order No:</strong>
+                                        <span t-esc="doc.origin or ''"/>
+                                    </div>
+                                    <div>
+                                        <strong>Date:</strong>
+                                        <span t-esc="doc.scheduled_date or ''"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <table class="table table-condensed"
+                                   style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+                                <!--thead>
+                                <table class="table" style="width: 100%; border-collapse: collapse; margin-bottom: 30px;"-->
+                                <thead>
+                                    <tr style="background-color: #f2f2f2;">
+                                        <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Item No</th>
+                                        <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Date</th>
+                                        <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Product
+                                        </th>
+                                        <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Batch No.
+                                        </th>
+                                        <th style="border: 1px solid #ddd; padding: 8px; text-align: right;">Qty
+                                            Received
+                                        </th>
+                                        <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Exp Date
+                                        </th>
+                                        <th style="border: 1px solid #ddd; padding: 8px; text-align: right;">Unit
+                                            Price
+                                        </th>
+                                        <th style="border: 1px solid #ddd; padding: 8px; text-align: right;">Total
+                                            Price
+                                        </th>
+                                        <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Remark</th>
+                                    </tr>
+                                    <!--tr>
+                                        <th style="border: 1px solid #ddd; padding: 8px;">Item No</th>
+                                        <th style="border: 1px solid #ddd; padding: 8px;">Description</th>
+                                        <th style="border: 1px solid #ddd; padding: 8px;">Quantity Received</th>
+                                        <th style="border: 1px solid #ddd; padding: 8px;">Unit Price</th>
+                                        <th style="border: 1px solid #ddd; padding: 8px;">Expiry Date</th>
+                                    </tr-->
+                                </thead>
+                                <tbody>
+                                    <!--t t-foreach="doc.line_ids" t-as="line"-->
+                                    <t t-foreach="doc.move_ids_without_package" t-as="line">
+                                        <tr>
+                                            <td>
+                                                <t t-esc="line.product_code or ''"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="line.name or ''"/>
+                                            </td>
+                                            <!--td>
+                                                <t t-esc="line.quantity_done or 0"/>
+                                            </td-->
+                                            <td>
+                                                <t t-esc="line.price_unit or 0.0"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="line.lot_id or ''"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="line.expiration_date or ''"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                                <tfoot>
+                                    <tr style="background-color: #f2f2f2;">
+                                        <td colspan="6" style="border: 1px solid #ddd; padding: 8px;"></td>
+                                        <td style="border: 1px solid #ddd; padding: 8px; text-align: right;">
+                                            <strong>Total:</strong>
+                                        </td>
+                                        <!--td style="border: 1px solid #ddd; padding: 8px; text-align: right;">
+                                            <t t-esc="format_amount(grand_total, doc.currency_id)"/>
+                                        </td-->
+                                        <td style="border: 1px solid #ddd; padding: 8px;"></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                            <div style="display: flex; justify-content: space-between; margin-top: 50px;">
+                                <div style="width: 40%;">
+                                    <div style="border-top: 1px solid #000; width: 80%; margin-bottom: 5px;"></div>
+                                    <p style="margin: 0;">Checked by:</p>
+                                </div>
+                                <div style="width: 40%;">
+                                    <div style="border-top: 1px solid #000; width: 80%; margin-bottom: 5px;"></div>
+                                    <p style="margin: 0;">Storekeeper/Receiver:</p>
+                                </div>
+                            </div>
+                            <!--p>Total:
+                                <t t-esc="doc.total_price or 0.0"/>
+                            </p-->
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+        <record id="action_report_goods_receiving" model="ir.actions.report">
+            <field name="name">Goods Receiving Report</field>
+            <field name="model">stock.picking</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">store_requestion.report_goods_receiving_document</field>
+            <field name="report_file">store_requestion.report_goods_receiving_document</field>
+            <field name="binding_model_id" ref="model_stock_picking"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>
+
